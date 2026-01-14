@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eatzy - Livraison de Repas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .modal {
+      display: none;
+    }
+    .modal.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-red-500">Eatzy 🍽️</h1>
+      <nav class="space-x-6">
+        <a href="#" class="text-gray-700 hover:text-red-500">Accueil</a>
+        <a href="#restaurants" class="text-gray-700 hover:text-red-500">Restaurants</a>
+        <a href="#fonctionnalites" class="text-gray-700 hover:text-red-500">Fonctionnalités</a>
+        <a href="#contact" class="text-gray-700 hover:text-red-500">Contact</a>
+        <a href="login.html" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECTION HERO -->
+  <section class="bg-[url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80')] bg-cover bg-center h-[500px] flex flex-col justify-center items-center text-center text-white">
+    <h2 class="text-4xl font-bold drop-shadow-lg">Vos plats préférés, livrés chez vous</h2>
+    <p class="mt-4 text-lg bg-black/50 px-4 py-2 rounded-lg">Découvrez les meilleurs restaurants près de chez vous et commandez en ligne.</p>
+    <a href="#restaurants" class="mt-6 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-semibold">Voir les restaurants</a>
+  </section>
+
+  <!-- SECTION FONCTIONNALITÉS -->
+  <section id="fonctionnalites" class="py-16 max-w-7xl mx-auto px-6">
+    <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Pourquoi choisir Eatzy ?</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <img src="data:image/png;base64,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" width="45" class="mx-auto mb-4" alt="icon">
+        <h4 class="text-xl font-semibold mb-2">Commandez facilement</h4>
+        <p>Une interface simple pour choisir vos plats préférés en quelques clics.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <img src="https://img.icons8.com/emoji/96/motor-scooter.png" class="mx-auto mb-4" alt="icon">
+        <h4 class="text-xl font-semibold mb-2">Livraison rapide</h4>
+        <p>Nos livreurs vous apportent vos repas chauds et à temps.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <img src="https://img.icons8.com/emoji/96/star-emoji.png" class="mx-auto mb-4" alt="icon">
+        <h4 class="text-xl font-semibold mb-2">Avis & évaluations</h4>
+        <p>Consultez les avis d'autres utilisateurs pour choisir les meilleurs restaurants.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION RESTAURANTS -->
+  <section id="restaurants" class="py-16 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Restaurants Populaires</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- RESTAURANT 1 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <img src="https://lh3.googleusercontent.com/p/AF1QipMSKOpJrkINS1n7lR7Q0S-l0oUMqAOvIPSC-NNY=s1360-w1360-h1020-rw" alt="Restaurant" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold">Le Gourmet</h4>
+            <p class="text-sm text-gray-500 mb-2">Cuisine française</p>
+            <p class="text-yellow-500">⭐⭐⭐⭐☆ (128 avis)</p>
+            <button onclick="openMenu('gourmet')" class="mt-3 inline-block bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Voir le menu</button>
+          </div>
+        </div>
+
+        <!-- RESTAURANT 2 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <img src="https://storage.googleapis.com/mon-resto-halal/restaurants/71544d23-1876-4d17-a323-2159ae3ec6e1/thumb@1024_292f2db6-fc0f-4fbb-aa09-a48649ad47b7.jpg" alt="Restaurant" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold">Pizza Time</h4>
+            <p class="text-sm text-gray-500 mb-2">Pizzeria italienne</p>
+            <p class="text-yellow-500">⭐⭐⭐⭐⭐ (210 avis)</p>
+            <button onclick="openMenu('pizza')" class="mt-3 inline-block bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Voir le menu</button>
+          </div>
+        </div>
+
+        <!-- RESTAURANT 3 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLGFhs8cSClQZux6HNz-gRAKzYVUioez_SkQ&s" alt="Restaurant" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold">Sushi World</h4>
+            <p class="text-sm text-gray-500 mb-2">Cuisine japonaise</p>
+            <p class="text-yellow-500">⭐⭐⭐⭐ (89 avis)</p>
+            <button onclick="openMenu('sushi')" class="mt-3 inline-block bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Voir le menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALE MENU -->
+  <div id="menuModal" class="modal fixed inset-0 bg-black/60 justify-center items-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 relative">
+      <button onclick="closeMenu()" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+      <h3 id="menuTitle" class="text-2xl font-bold text-red-500 mb-4"></h3>
+      <div id="menuItems" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-gray-900 text-gray-300 py-8">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-xl font-semibold text-white mb-3">Eatzy</h4>
+        <p>Votre plateforme de livraison rapide et fiable.</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-semibold text-white mb-3">Liens utiles</h4>
+        <ul>
+          <li><a href="#" class="hover:text-white">À propos</a></li>
+          <li><a href="#" class="hover:text-white">Conditions d'utilisation</a></li>
+          <li><a href="#" class="hover:text-white">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xl font-semibold text-white mb-3">Contact</h4>
+        <p>Tél : +213 555 12 34 56</p>
+        <p>Email : contact@eatzy.com</p>
+        <div class="mt-3 space-x-3">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook--v1.png"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png"/></a> 
+          <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png"/></a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 mt-8">© 2025 Eatzy. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const menus = {
+      gourmet: [
+        { name: "Steak au Poivre", price: "2500 DA" },
+        { name: "Poulet Rôti", price: "1800 DA" },
+        { name: "Salade César", price: "1200 DA" },
+      ],
+      pizza: [
+        { name: "Pizza Margherita", price: "1500 DA" },
+        { name: "Pizza 4 Fromages", price: "1900 DA" },
+        { name: "Calzone", price: "2000 DA" },
+      ],
+      sushi: [
+        { name: "Sushi Mix 12 pièces", price: "3000 DA" },
+        { name: "Maki Saumon", price: "2500 DA" },
+        { name: "California Rolls", price: "2800 DA" },
+      ],
+    };
+
+    function openMenu(restaurant) {
+      const modal = document.getElementById('menuModal');
+      const title = document.getElementById('menuTitle');
+      const itemsContainer = document.getElementById('menuItems');
+      const menu = menus[restaurant];
+
+      title.textContent = `Menu - ${restaurant === 'gourmet' ? 'Le Gourmet' : restaurant === 'pizza' ? 'Pizza Time' : 'Sushi World'}`;
+      itemsContainer.innerHTML = menu.map(item => `
+        <div class="flex justify-between items-center border-b pb-2">
+          <span>${item.name}</span>
+          <span class="font-semibold text-red-500">${item.price}</span>
+        </div>
+      `).join('');
+      
+      modal.classList.add('active');
+    }
+
+    function closeMenu() {
+      document.getElementById('menuModal').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
